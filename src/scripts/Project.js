@@ -1,11 +1,6 @@
 export class Project {
-    #todos = [];
-
-    constructor(name) {
+    constructor(name, description) {
         this.name = name;
-    }
-
-    addTodos(...todos) {
-        this.#todos.push(...todos);
+        this.description = description;
     }
 }
