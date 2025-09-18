@@ -1,8 +1,12 @@
-const saveItem = (key, value) => {
-    localStorage.setItem(key, JSON.stringify(value));
+localStorage.setItem('projects', JSON.stringify([]));
+localStorage.setItem('todos', JSON.stringify([]));
+
+const getProjects = () => JSON.parse(localStorage.getItem('projects'));
+const setProjects = (projects) => {
+    localStorage.setItem('projects', JSON.stringify(projects));
 };
 
-const getItem = (key) => {
-    const data = localStorage.getItem(key);
-    return JSON.parse(data);
-}
+const getTodos = () => JSON.parse(localStorage.getItem('todos'));
+const setTodos = (todos) => {
+    localStorage.setItem('todos', todos);
+};

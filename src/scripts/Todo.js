@@ -9,7 +9,7 @@ export default class Todo {
         this.description = description;
     }
 
-    get id() {
+    getId() {
         return this.#id;
     }
 }

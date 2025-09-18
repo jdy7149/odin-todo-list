@@ -6,7 +6,7 @@ export default class Project {
         this.description = description;
     }
 
-    get id() {
+    getId() {
         return this.#id;
     }
 }
