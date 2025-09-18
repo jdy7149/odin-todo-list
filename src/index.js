@@ -1,2 +1,2 @@
-import controller from "./scripts/controller";
+import controller from "./scripts/service";
 

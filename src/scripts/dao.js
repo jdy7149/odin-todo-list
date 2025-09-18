@@ -1,12 +1,14 @@
-localStorage.setItem('projects', JSON.stringify([]));
-localStorage.setItem('todos', JSON.stringify([]));
-
-const getProjects = () => JSON.parse(localStorage.getItem('projects'));
-const setProjects = (projects) => {
-    localStorage.setItem('projects', JSON.stringify(projects));
-};
-
-const getTodos = () => JSON.parse(localStorage.getItem('todos'));
-const setTodos = (todos) => {
-    localStorage.setItem('todos', todos);
-};
+export default Object.freeze({
+    getProjects() {
+        return JSON.parse(localStorage.getItem('projects')) || [];
+    },
+    setProjects(projects) {
+        localStorage.setItem('projects', JSON.stringify(projects));
+    },
+    getTodos() {
+        return JSON.parse(localStorage.getItem('todos')) || [];
+    },
+    setTodos(todos) {
+        localStorage.setItem('todos', JSON.stringify(todos));
+    },
+});
