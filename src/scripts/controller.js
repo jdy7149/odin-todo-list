@@ -2,10 +2,13 @@ import { format, compareDesc } from "date-fns";
 
 import Todo from './Todo';
 import Project from './Project';
+import Priority from "./Priority";
 
 const projects = [new Project('Default', 'Default project')];
 const todos = [
-    new Todo('example1',),
+    new Todo('example1',new Date(2022, 2, 11), Priority.HIGH, projects[0].id),
+    new Todo('example2',new Date(2023, 8, 19), Priority.MEDIUM, projects[0].id),
+    new Todo('example3',new Date(2022, 4, 24), Priority.LOW, projects[0].id),
 ];
 
 const printProjects = () => {
