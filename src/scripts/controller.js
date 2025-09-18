@@ -1,9 +1,11 @@
+import { format, compareDesc } from "date-fns";
+
 import Todo from './Todo';
 import Project from './Project';
 
 const projects = [new Project('Default', 'Default project')];
 const todos = [
-    new Todo('example1')
+    new Todo('example1',),
 ];
 
 const printProjects = () => {
