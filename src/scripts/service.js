@@ -9,7 +9,7 @@ const removeTodosByProjectId = (projectId) => {
     const todos = dao.getTodos();
     
     const updatedTodos = todos.filter((todo) => todo.projectId !== projectId);
-    dao.setTodos(updatedTodos);
+    dao.saveTodos(updatedTodos);
 }
 
 export default Object.freeze({
@@ -18,9 +18,9 @@ export default Object.freeze({
         const project = new Project(name, description);
 
         projects.push(project);
-        dao.setProjects(projects);
+        dao.saveProjects(projects);
     },
-    removeProject(id) {
+    deleteProjectById(id) {
         const projects = dao.getProjects();
 
         const index = projects.findIndex((project) => project.id === id);
@@ -31,7 +31,7 @@ export default Object.freeze({
         }
 
         projects.splice(index, 1);
-        dao.setProjects(projects);
+        dao.saveProjects(projects);
 
         removeTodosByProjectId(id);
     },
@@ -51,9 +51,9 @@ export default Object.freeze({
             description,
         ));
 
-        dao.setTodos(todos);
+        dao.saveTodos(todos);
     },
-    removeTodo(id) {
+    deleteTodoById(id) {
         const todos = dao.getTodos();
 
         const index = todos.findIndex((todo) => todo.id === id);
@@ -64,6 +64,6 @@ export default Object.freeze({
         }
 
         todos.splice(index, 1);
-        dao.setTodos(todos);
+        dao.saveTodos(todos);
     },
 });
