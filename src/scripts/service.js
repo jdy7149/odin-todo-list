@@ -19,7 +19,7 @@ export default Object.freeze({
         projects.push(project);
         dao.saveProjects(projects);
     },
-    updateProjectById(
+    updateProject(
         id,
         name,
         description,
@@ -71,6 +71,21 @@ export default Object.freeze({
         ));
 
         dao.saveTodos(todos);
+    },
+    findAllTodos() {
+        return dao.getTodos();
+    },
+    findTodoById(id) {
+        const todos = dao.getTodos();
+        
+        const todo = todos.find((todo) => todo.id === id);
+
+        if (!todo) {
+            console.log('Todo not found.');
+            return null;
+        }
+
+        return todo;
     },
     deleteTodoById(id) {
         const todos = dao.getTodos();
