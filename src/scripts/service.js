@@ -11,93 +11,109 @@ const removeTodosByProjectId = (projectId) => {
     dao.saveTodos(updatedTodos);
 }
 
-export default Object.freeze({
-    addProject(name, description) {
-        const projects = dao.getProjects();
-        const project = new Project(name, description);
+const saveProject = (id, name, description) => {
+    const projects = dao.getProjects();
+    const project = new Project(name, description);
 
-        projects.push(project);
-        dao.saveProjects(projects);
-    },
-    updateProject(
-        id,
-        name,
-        description,
-    ) {
-        const projects = dao.getProjects();
+    projects.push(project);
+    dao.saveProjects(projects);
+};
 
-        const index = projects.findIndex((project) => project.id === id);
+const updateProject = (
+    id,
+    name,
+    description,
+) => {
+    const projects = dao.getProjects();
 
-        if (index === -1) {
-            console.log('Project not found');
-            return;
-        }
+    const index = projects.findIndex((project) => project.id === id);
 
-        const updatedProject = new Project(name, description);
-        updatedProject.id = id;
+    if (index === -1) {
+        console.log('Project not found');
+        return;
+    }
 
-        projects.splice(index, 1, updatedProject);
-        dao.saveProjects(projects);
-    },
-    deleteProjectById(id) {
-        const projects = dao.getProjects();
+    const updatedProject = new Project(name, description);
+    updatedProject.id = id;
 
-        const index = projects.findIndex((project) => project.id === id);
+    projects.splice(index, 1, updatedProject);
+    dao.saveProjects(projects);
+};
 
-        if (index === -1) {
-            console.log('Project not found');
-            return;
-        }
+const deleteProjectById = (id) => {
+    const projects = dao.getProjects();
 
-        projects.splice(index, 1);
-        dao.saveProjects(projects);
+    const index = projects.findIndex((project) => project.id === id);
 
-        removeTodosByProjectId(id);
-    },
-    addTodo(
+    if (index === -1) {
+        console.log('Project not found');
+        return;
+    }
+
+    projects.splice(index, 1);
+    dao.saveProjects(projects);
+
+    removeTodosByProjectId(id);
+};
+
+const addTodo = (
+    title,
+    dueDate,
+    priority,
+    projectId,
+    description,
+) => {
+    const todos = dao.getTodos();
+    todos.push(new Todo(
         title,
         dueDate,
         priority,
         projectId,
         description,
-    ) {
-        const todos = dao.getTodos();
-        todos.push(new Todo(
-            title,
-            dueDate,
-            priority,
-            projectId,
-            description,
-        ));
+    ));
 
-        dao.saveTodos(todos);
-    },
-    findAllTodos() {
-        return dao.getTodos();
-    },
-    findTodoById(id) {
-        const todos = dao.getTodos();
-        
-        const todo = todos.find((todo) => todo.id === id);
+    dao.saveTodos(todos);
+};
 
-        if (!todo) {
-            console.log('Todo not found.');
-            return null;
-        }
+const findAllTodos = () => {
+    return dao.getTodos();
+};
 
-        return todo;
-    },
-    deleteTodoById(id) {
-        const todos = dao.getTodos();
+const findTodoById = (id) => {
+    const todos = dao.getTodos();
+    
+    const todo = todos.find((todo) => todo.id === id);
 
-        const index = todos.findIndex((todo) => todo.id === id);
+    if (!todo) {
+        console.log('Todo not found.');
+        return null;
+    }
 
-        if (index === -1) {
-            console.log('Todo not found.')
-            return;
-        }
+    return todo;
+};
 
-        todos.splice(index, 1);
-        dao.saveTodos(todos);
-    },
+const findTodosByProjectId = (projectId) => {
+    const todos = dao.getTodos();
+
+    return todos.filter((todo) => todo.projectId === projectId);
+};
+
+const deleteTodoById = (id) => {
+    const todos = dao.getTodos();
+
+    const index = todos.findIndex((todo) => todo.id === id);
+
+    if (index === -1) {
+        console.log('Todo not found.')
+        return;
+    }
+
+    todos.splice(index, 1);
+    dao.saveTodos(todos);
+};
+
+
+
+export default Object.freeze({
+    
 });
