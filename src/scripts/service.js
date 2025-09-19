@@ -5,50 +5,65 @@ import Project from './Project';
 import Priority from "./Priority";
 import dao from "./dao";
 
-const printProjects = () => {
-    projects.forEach(console.log);
-};
+const removeTodosByProjectId = (projectId) => {
+    const todos = dao.getTodos();
+    
+    const updatedTodos = todos.filter((todo) => todo.projectId !== projectId);
+    dao.setTodos(updatedTodos);
+}
 
-const printTodos = () => {
-    todos.forEach(console.log);
-};
+export default Object.freeze({
+    addProject(name, description) {
+        const projects = dao.getProjects();
+        const project = new Project(name, description);
 
-const addProject = ( name, description ) => {
-    projects.push(new Project(name, description));
-};
+        projects.push(project);
+        dao.setProjects(projects);
+    },
+    removeProject(id) {
+        const projects = dao.getProjects();
 
-const removeProject = (id) => {
-    const index = projects.findIndex((project) => project.id === id);
+        const index = projects.findIndex((project) => project.id === id);
 
-    if (index === -1) {
-        console.log('Project not found.');
-        return;
-    }
+        if (index === -1) {
+            console.log('Project not found');
+            return;
+        }
 
-    projects.splice(index, 1);
-};
+        projects.splice(index, 1);
+        dao.setProjects(projects);
 
-const addTodo = ( title, dueDate, priority, projectId, description ) => {
-    todos.push(new Todo(title, dueDate, priority, projectId, description));
-};
+        removeTodosByProjectId(id);
+    },
+    addTodo(
+        title,
+        dueDate,
+        priority,
+        projectId,
+        description,
+    ) {
+        const todos = dao.getTodos();
+        todos.push(new Todo(
+            title,
+            dueDate,
+            priority,
+            projectId,
+            description,
+        ));
 
-const removeTodo = (id) => {
-    const index = todos.findIndex((todo) => todo.id === id);
+        dao.setTodos(todos);
+    },
+    removeTodo(id) {
+        const todos = dao.getTodos();
 
-    if (index === -1) {
-        console.log('Todo not found.');
-        return;
-    }
+        const index = todos.findIndex((todo) => todo.id === id);
 
-    todos.splice(index, 1);
-};
+        if (index === -1) {
+            console.log('Todo not found.')
+            return;
+        }
 
-export default {
-    printProjects,
-    printTodos,
-    addProject,
-    removeProject,
-    addTodo,
-    removeTodo,
-};
-
+        todos.splice(index, 1);
+        dao.setTodos(todos);
+    },
+});

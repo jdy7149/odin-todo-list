@@ -1,15 +1,10 @@
 export default class Todo {
-    #id = crypto.randomUUID();
-
     constructor(title, dueDate, priority, projectId, description = '') {
+        this.id = crypto.randomUUID();
         this.title = title;
         this.dueDate = dueDate;
         this.priority = priority;
         this.projectId = projectId;
         this.description = description;
-    }
-
-    getId() {
-        return this.#id;
     }
 }

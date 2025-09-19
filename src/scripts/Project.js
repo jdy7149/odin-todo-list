@@ -1,12 +1,9 @@
 export default class Project {
-    #id = crypto.randomUUID();
+    
 
     constructor(name, description = '') {
+        this.id = crypto.randomUUID();
         this.name = name;
         this.description = description;
-    }
-
-    getId() {
-        return this.#id;
     }
 }
