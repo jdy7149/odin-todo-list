@@ -2,7 +2,6 @@ import { format, compareDesc } from "date-fns";
 
 import Todo from './Todo';
 import Project from './Project';
-import Priority from "./Priority";
 import dao from "./dao";
 
 const removeTodosByProjectId = (projectId) => {
@@ -18,6 +17,26 @@ export default Object.freeze({
         const project = new Project(name, description);
 
         projects.push(project);
+        dao.saveProjects(projects);
+    },
+    updateProjectById(
+        id,
+        name,
+        description,
+    ) {
+        const projects = dao.getProjects();
+
+        const index = projects.findIndex((project) => project.id === id);
+
+        if (index === -1) {
+            console.log('Project not found');
+            return;
+        }
+
+        const updatedProject = new Project(name, description);
+        updatedProject.id = id;
+
+        projects.splice(index, 1, updatedProject);
         dao.saveProjects(projects);
     },
     deleteProjectById(id) {
