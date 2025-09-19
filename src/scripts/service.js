@@ -10,14 +10,13 @@ const removeTodosByProjectId = (projectId) => {
     
     const updatedTodos = todos.filter((todo) => todo.projectId !== projectId);
     dao.saveTodos(updatedTodos);
-}
+};
 
 const saveProject = (id, name, description) => {
     const projects = dao.getProjects();
 
     if (id === Data.CREATE){
-        const project = new Project(name, description);
-        projects.push(project);
+        projects.push(new Project(name, description));
     } else{
         const index = projects.findIndex((project) => project.id === id);
 
@@ -50,7 +49,8 @@ const deleteProjectById = (id) => {
     removeTodosByProjectId(id);
 };
 
-const addTodo = (
+const saveTodo = (
+    id,
     title,
     dueDate,
     priority,
@@ -58,13 +58,33 @@ const addTodo = (
     description,
 ) => {
     const todos = dao.getTodos();
-    todos.push(new Todo(
-        title,
-        dueDate,
-        priority,
-        projectId,
-        description,
-    ));
+
+    if (id === Data.CREATE) {
+        todos.push(new Todo(
+            title,
+            dueDate,
+            priority,
+            projectId,
+            description,
+        ));
+    } else {
+        const index = todos.findIndex((todo) => todo.id === id);
+
+        if (index === -1) {
+            console.log('Todo not found. Failed to update todo.');
+            return;
+        }
+
+        const updatedTodo = new Todo(
+            title, 
+            dueDate,
+            priority,
+            projectId,
+            description,
+        );
+        updatedTodo.id = id;
+        todos.splice(index, 1, updateTodo);
+    }
 
     dao.saveTodos(todos);
 };
