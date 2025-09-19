@@ -2,6 +2,7 @@ import { format, compareDesc } from "date-fns";
 
 import Todo from './Todo';
 import Project from './Project';
+import Data from "./Data";
 import dao from "./dao";
 
 const removeTodosByProjectId = (projectId) => {
@@ -13,30 +14,23 @@ const removeTodosByProjectId = (projectId) => {
 
 const saveProject = (id, name, description) => {
     const projects = dao.getProjects();
-    const project = new Project(name, description);
 
-    projects.push(project);
-    dao.saveProjects(projects);
-};
+    if (id === Data.CREATE){
+        const project = new Project(name, description);
+        projects.push(project);
+    } else{
+        const index = projects.findIndex((project) => project.id === id);
 
-const updateProject = (
-    id,
-    name,
-    description,
-) => {
-    const projects = dao.getProjects();
+        if (index === -1) {
+            console.log('Project not found. Failed to update project.');
+            return;
+        }
 
-    const index = projects.findIndex((project) => project.id === id);
-
-    if (index === -1) {
-        console.log('Project not found');
-        return;
+        const updatedProject = new Project(name, description);
+        updateProject.id = id;
+        projects.splice(index, 1, updateProject);
     }
-
-    const updatedProject = new Project(name, description);
-    updatedProject.id = id;
-
-    projects.splice(index, 1, updatedProject);
+    
     dao.saveProjects(projects);
 };
 
