@@ -33,7 +33,9 @@ const saveProject = (id, name, description) => {
     dao.saveProjects(projects);
 };
 
-
+const findAllProjects = () => {
+    return dao.getProjects();
+};
 
 const deleteProjectById = (id) => {
     const projects = dao.getProjects();
@@ -142,6 +144,14 @@ const deleteTodoById = (id) => {
 
 export default Object.freeze({
     saveProject,
+    findAllProjects,
     deleteProjectById,
-
+    saveTodo,
+    findAllTodos,
+    findTodoById,
+    findTodayTodos,
+    findWeekTodos,
+    findTodosByProjectId,
+    deleteTodoById,
 });
+
