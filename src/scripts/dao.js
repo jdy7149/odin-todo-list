@@ -1,3 +1,18 @@
+import Priority from "./Priority";
+import Project from "./Project";
+import ProjectCategory from "./ProjectCategory";
+import Todo from "./Todo";
+
+const defaultProject = new Project(ProjectCategory.DEFAULT);
+defaultProject.id = ProjectCategory.DEFAULT; 
+
+localStorage.setItem('projects', JSON.stringify([defaultProject]));
+localStorage.setItem('todos', JSON.stringify([
+    new Todo('example1', '2024-01-01', Priority.HIGH, ProjectCategory.DEFAULT, 'description1'),
+    new Todo('example2', '2024-06-22', Priority.MEDIUM, ProjectCategory.DEFAULT, 'description2'),
+    new Todo('example3', '2025-03-23', Priority.LOW, ProjectCategory.DEFAULT, 'description3'),
+]));
+
 export default Object.freeze({
     getProjects() {
         return JSON.parse(localStorage.getItem('projects')) || [];
