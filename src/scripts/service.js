@@ -1,4 +1,4 @@
-import { format, compareDesc } from "date-fns";
+import { isToday, isThisWeek } from "date-fns";
 
 import Todo from './Todo';
 import Project from './Project';
@@ -27,11 +27,13 @@ const saveProject = (id, name, description) => {
 
         const updatedProject = new Project(name, description);
         updateProject.id = id;
-        projects.splice(index, 1, updateProject);
+        projects.splice(index, 1, updatedProject);
     }
     
     dao.saveProjects(projects);
 };
+
+
 
 const deleteProjectById = (id) => {
     const projects = dao.getProjects();
@@ -83,7 +85,7 @@ const saveTodo = (
             description,
         );
         updatedTodo.id = id;
-        todos.splice(index, 1, updateTodo);
+        todos.splice(index, 1, updatedTodo);
     }
 
     dao.saveTodos(todos);
@@ -106,6 +108,18 @@ const findTodoById = (id) => {
     return todo;
 };
 
+const findTodayTodos = () => {
+    const todos = dao.getTodos();
+
+    return todos.filter((todo) => isToday(todo.dueDate));
+};
+
+const findWeekTodos = () => {
+    const todos = dao.getTodos();
+
+    return todos.filter((todo) => isThisWeek(todo.dueDate));
+};
+
 const findTodosByProjectId = (projectId) => {
     const todos = dao.getTodos();
 
@@ -126,8 +140,8 @@ const deleteTodoById = (id) => {
     dao.saveTodos(todos);
 };
 
-
-
 export default Object.freeze({
-    
+    saveProject,
+    deleteProjectById,
+
 });
