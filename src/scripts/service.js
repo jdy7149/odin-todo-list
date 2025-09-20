@@ -12,6 +12,7 @@ const removeTodosByProjectId = (projectId) => {
     dao.saveTodos(updatedTodos);
 };
 
+// Functions for project
 const saveProject = (id, name, description) => {
     const projects = dao.getProjects();
 
@@ -26,7 +27,7 @@ const saveProject = (id, name, description) => {
         }
 
         const updatedProject = new Project(name, description);
-        updateProject.id = id;
+        updatedProject.id = id;
         projects.splice(index, 1, updatedProject);
     }
     
@@ -35,6 +36,19 @@ const saveProject = (id, name, description) => {
 
 const findAllProjects = () => {
     return dao.getProjects();
+};
+
+const findProjectById = (id) => {
+    const projects = dao.getProjects();
+
+    const result = projects.find((project) => project.id === id);
+
+    if (!result) {
+        console.log('Project not found.');
+        return null;
+    }
+
+    return result;
 };
 
 const deleteProjectById = (id) => {
@@ -53,6 +67,7 @@ const deleteProjectById = (id) => {
     removeTodosByProjectId(id);
 };
 
+// Functions for todo
 const saveTodo = (
     id,
     title,
@@ -100,14 +115,14 @@ const findAllTodos = () => {
 const findTodoById = (id) => {
     const todos = dao.getTodos();
     
-    const todo = todos.find((todo) => todo.id === id);
+    const result = todos.find((todo) => todo.id === id);
 
-    if (!todo) {
+    if (!result) {
         console.log('Todo not found.');
         return null;
     }
 
-    return todo;
+    return result;
 };
 
 const findTodayTodos = () => {
