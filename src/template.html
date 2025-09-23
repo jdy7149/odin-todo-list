@@ -23,5 +23,31 @@
         </div>
         <div class="content"></div>
     </div>
+    <dialog id="addProjectModal" closedby="any">
+        <form id="projectForm">
+            <label for="name">Name</label><input type="text" name="name" id="name" required>
+
+            <label for="project-description">Author</label><input type="text" name="project-description" id="project-description">
+            <div>
+                <button id="createProject">Create</button>
+                <button id="cancel" type="button">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="addTodoModal" closedby="any">
+        <form id="todoForm">
+            <label for="title">Title</label><input type="text" name="title" id="title" required>
+
+            <label for="duedate">Author</label><input type="date" name="duedate" id="duedate" required>
+
+            <select name="priority" id="priority"></select>
+            <select name="projectId" id="projectId"></select>
+            <label for="todo-description">Description</label><input type="text" name="todo-description" id="todo-description">
+            <div>
+                <button id="addTodo">Add</button>
+                <button id="cancel" type="button">Cancel</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>
