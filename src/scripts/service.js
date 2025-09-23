@@ -160,6 +160,7 @@ const deleteTodoById = (id) => {
 export default Object.freeze({
     saveProject,
     findAllProjects,
+    findProjectById,
     deleteProjectById,
     saveTodo,
     findAllTodos,
