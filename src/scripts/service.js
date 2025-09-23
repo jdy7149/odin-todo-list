@@ -125,6 +125,16 @@ const findTodoById = (id) => {
     return result;
 };
 
+const toggleCompleteById = (id) => {
+    const todos = dao.getTodos();
+
+    const target = todos.find((todo) => todo.id === id);
+
+    target?.toggleComplete();
+
+    dao.saveTodos(todos);
+};
+
 const findTodayTodos = () => {
     const todos = dao.getTodos();
 

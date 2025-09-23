@@ -6,7 +6,7 @@ export default class Todo {
         this.priority = priority;
         this.projectId = projectId;
         this.description = description;
-        this.isCompleted = false;
+        this.isCompleted = isCompleted;
     }
 
     static fromJSON(obj) {
