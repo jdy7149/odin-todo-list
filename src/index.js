@@ -1,3 +1,6 @@
+import './styles/reset.css';
+import './styles/styles.css';
+
 import service from "./scripts/service";
 import Project from "./scripts/Project";
 import Todo from "./scripts/Todo";
