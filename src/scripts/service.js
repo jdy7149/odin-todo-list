@@ -175,6 +175,7 @@ export default Object.freeze({
     saveTodo,
     findAllTodos,
     findTodoById,
+    toggleCompleteById,
     findTodayTodos,
     findWeekTodos,
     findTodosByProjectId,
