@@ -21,7 +21,9 @@ export default Object.freeze({
         localStorage.setItem('projects', JSON.stringify(projects));
     },
     getTodos() {
-        return JSON.parse(localStorage.getItem('todos')) || [];
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        return todos.map((todo) => Todo.fromJSON(todo));
     },
     saveTodos(todos) {
         localStorage.setItem('todos', JSON.stringify(todos));
