@@ -6,5 +6,6 @@ export default class Todo {
         this.priority = priority;
         this.projectId = projectId;
         this.description = description;
+        this.isCompleted = false;
     }
 }
