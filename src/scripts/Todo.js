@@ -1,12 +1,12 @@
 export default class Todo {
-    constructor(title, dueDate, priority, projectId, description = '', isCompleted = false) {
+    constructor(title, dueDate, priority, projectId, description = '') {
         this.id = crypto.randomUUID();
         this.title = title;
         this.dueDate = dueDate;
         this.priority = priority;
         this.projectId = projectId;
         this.description = description;
-        this.isCompleted = isCompleted;
+        this.isCompleted = false;
     }
 
     static fromJSON(obj) {
@@ -16,10 +16,10 @@ export default class Todo {
             obj.priority,
             obj.projectId,
             obj.description,
-            obj.isCompleted,
         )
 
         todo.id = obj.id;
+        todo.isCompleted = obj.isCompleted;
 
         return todo;
     }
