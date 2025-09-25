@@ -5,7 +5,7 @@ const todoContainer = document.querySelector('.todo-container');
 const contentHeader = document.querySelector('.content-header');
 const addProjectModal = document.querySelector('#addProjectModal');
 const projectForm = document.querySelector('#projectForm');
-const addTodoModal = document.querySelector('addTodoModal');
+const addTodoModal = document.querySelector('#addTodoModal');
 const todoForm = document.querySelector('#todoForm');
 
 const populateTodos = (todos) => {
@@ -66,7 +66,7 @@ const populateProjectList = () => {
   projectList.replaceChildren(...projectListItems);
 };
 
-document.querySelector('.tasks').querySelectorAll('li').forEach((listItem) => listItem.addEventListener('click', (evt) => {
+document.querySelectorAll('.tasks li').forEach((listItem) => listItem.addEventListener('click', (evt) => {
   const selectedItem = evt.target;
 
   contentHeader.textContent = selectedItem.textContent;
@@ -74,6 +74,7 @@ document.querySelector('.tasks').querySelectorAll('li').forEach((listItem) => li
   populateTodos(service[selectedItem.id]());
 }));
 
+// Project modal
 document.querySelector('#createProject').addEventListener('click', () => {
   addProjectModal.showModal();
 });
@@ -81,9 +82,50 @@ document.querySelector('#createProject').addEventListener('click', () => {
 projectForm.addEventListener('submit', (evt) => {
   evt.preventDefault();
   
-  const data = FormData(projectForm);
+  const data = new FormData(projectForm);
 
   service.saveProject(data.get('id'), data.get('name'), data.get('project-description'));
+  addProjectModal.close();
+  populateProjectList();
+});
+
+// Todo modal
+document.querySelector('#addTask').addEventListener('click', () => {
+  addTodoModal.showModal();
+});
+
+todoForm.addEventListener('submit', (evt) => {
+  evt.preventDefault();
+
+  const data = new FormData(todoForm);
+
+  service.saveTodo(
+    data.get('id'),
+    data.get('title'),
+    data.get('dueDate'),
+    data.get('priority'),
+    data.get('projectId'),
+    data.get('todo-description'),
+  );
+
+  populateProjectList();
+
+  // TODO: Refresh todos
+});
+
+// Close modal
+document.querySelectorAll('.cancel').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const dialog = btn.closest('dialog');
+    dialog?.close();
+  });
+});
+
+// Reset modal form when closed
+document.querySelectorAll('dialog').forEach((modal) => {
+  modal.addEventListener('close', () => {
+    modal.querySelector('form')?.reset();
+  });
 });
 
 export default Object.freeze({

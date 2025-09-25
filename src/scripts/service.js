@@ -2,7 +2,6 @@ import { isToday, isThisWeek } from "date-fns";
 
 import Todo from './Todo';
 import Project from './Project';
-import Data from "./Data";
 import dao from "./dao";
 
 const removeTodosByProjectId = (projectId) => {
