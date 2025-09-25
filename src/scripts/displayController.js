@@ -1,4 +1,5 @@
 import service from "./service";
+import Priority from "./Priority";
 
 const projectList = document.querySelector('.projects-list');
 const todoContainer = document.querySelector('.todo-container');
@@ -91,6 +92,24 @@ projectForm.addEventListener('submit', (evt) => {
 
 // Todo modal
 document.querySelector('#addTask').addEventListener('click', () => {
+  const priorityDropdown = addTodoModal.querySelector('#priority');
+  
+  for (const prop in Priority) {
+    const opt = document.createElement('option');
+    opt.textContent = Priority[prop];
+    opt.value = Priority[prop];
+    priorityDropdown.appendChild(opt);
+  }
+
+  const projectDropdown = addTodoModal.querySelector('#projectId');
+
+  service.findAllProjects().forEach((project) => {
+    const opt = document.createElement('option');
+    opt.textContent = project.name;
+    opt.value = project.id;
+    projectDropdown.appendChild(opt);
+  });
+
   addTodoModal.showModal();
 });
 
@@ -123,8 +142,13 @@ document.querySelectorAll('.cancel').forEach((btn) => {
 
 // Reset modal form when closed
 document.querySelectorAll('dialog').forEach((modal) => {
-  modal.addEventListener('close', () => {
+  modal.addEventListener('close', (evt) => {
     modal.querySelector('form')?.reset();
+    
+    if (evt.target.id === 'addTodoModal') {
+      addTodoModal.querySelector('#priority').replaceChildren();
+      addTodoModal.querySelector('#projectId').replaceChildren();
+    }
   });
 });
 
