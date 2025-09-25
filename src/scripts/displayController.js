@@ -128,6 +128,7 @@ todoForm.addEventListener('submit', (evt) => {
   );
 
   populateProjectList();
+  addTodoModal.close();
 
   // TODO: Refresh todos
 });
