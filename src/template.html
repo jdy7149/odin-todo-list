@@ -33,7 +33,8 @@
         <form id="projectForm">
             <label for="name">Name</label><input type="text" name="name" id="name" required>
 
-            <label for="project-description">Author</label><input type="text" name="project-description" id="project-description">
+            <label for="project-description">Description</label><input type="text" name="project-description" id="project-description">
+            <input type="hidden" name="id">
             <div>
                 <button id="createProject">Create</button>
                 <button id="cancel" type="button">Cancel</button>
@@ -49,6 +50,7 @@
             <select name="priority" id="priority"></select>
             <select name="projectId" id="projectId"></select>
             <label for="todo-description">Description</label><input type="text" name="todo-description" id="todo-description">
+            <input type="hidden" name="id">
             <div>
                 <button id="addTodo">Add</button>
                 <button id="cancel" type="button">Cancel</button>

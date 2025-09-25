@@ -3,24 +3,12 @@ import service from "./service";
 const projectList = document.querySelector('.projects-list');
 const todoContainer = document.querySelector('.todo-container');
 const contentHeader = document.querySelector('.content-header');
+const addProjectModal = document.querySelector('#addProjectModal');
+const projectForm = document.querySelector('#projectForm');
+const addTodoModal = document.querySelector('addTodoModal');
+const todoForm = document.querySelector('#todoForm');
 
-const generateProjectListItems = (projects) => {
-  return projects.map((project) => {
-    const li = document.createElement('li');
-    li.textContent = project.name;
-
-    li.addEventListener('click', () => {
-      const todos = service.findTodosByProjectId(project.id);
-      populateTodos(li.textContent, todos);
-    });
-
-    return li;
-  });
-};
-
-const populateTodos = (headerText, todos) => {
-  contentHeader.textContent = headerText;
-
+const populateTodos = (todos) => {
   const todoItems = todos.map((todo) => {
     const todoDiv = document.createElement('div');
     todoDiv.classList.add('todo');
@@ -36,7 +24,7 @@ const populateTodos = (headerText, todos) => {
     cb.addEventListener('change', () => {
       service.toggleCompleteById(todo.id);
 
-      populateTodos(contentHeader.textContent, service.findTodosByProjectId(todo.projectId));
+      populateTodos(service.findTodosByProjectId(todo.projectId));
     });
 
     const titlePara = document.createElement('p');
@@ -55,6 +43,21 @@ const populateTodos = (headerText, todos) => {
   todoContainer.replaceChildren(...todoItems);
 };
 
+const generateProjectListItems = (projects) => {
+  return projects.map((project) => {
+    const li = document.createElement('li');
+    li.textContent = project.name;
+
+    li.addEventListener('click', () => {
+      const todos = service.findTodosByProjectId(project.id);
+      contentHeader.textContent = project.name;
+      populateTodos(todos);
+    });
+
+    return li;
+  });
+};
+
 const populateProjectList = () => {
   const projects = service.findAllProjects();
 
@@ -62,6 +65,26 @@ const populateProjectList = () => {
 
   projectList.replaceChildren(...projectListItems);
 };
+
+document.querySelector('.tasks').querySelectorAll('li').forEach((listItem) => listItem.addEventListener('click', (evt) => {
+  const selectedItem = evt.target;
+
+  contentHeader.textContent = selectedItem.textContent;
+  populateProjectList();
+  populateTodos(service[selectedItem.id]());
+}));
+
+document.querySelector('#createProject').addEventListener('click', () => {
+  addProjectModal.showModal();
+});
+
+projectForm.addEventListener('submit', (evt) => {
+  evt.preventDefault();
+  
+  const data = FormData(projectForm);
+
+  service.saveProject(data.get('id'), data.get('name'), data.get('project-description'));
+});
 
 export default Object.freeze({
   populateProjectList,

@@ -16,7 +16,7 @@ const removeTodosByProjectId = (projectId) => {
 const saveProject = (id, name, description) => {
     const projects = dao.getProjects();
 
-    if (id === Data.CREATE){
+    if (id === ''){
         projects.push(new Project(name, description));
     } else{
         const index = projects.findIndex((project) => project.id === id);
@@ -78,7 +78,7 @@ const saveTodo = (
 ) => {
     const todos = dao.getTodos();
 
-    if (id === Data.CREATE) {
+    if (id === '') {
         todos.push(new Todo(
             title,
             dueDate,
