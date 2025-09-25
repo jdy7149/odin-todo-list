@@ -183,6 +183,7 @@ export default Object.freeze({
     toggleCompleteById,
     findTodayTodos,
     findWeekTodos,
+    findCompletedTodos,
     findTodosByProjectId,
     deleteTodoById,
 });
