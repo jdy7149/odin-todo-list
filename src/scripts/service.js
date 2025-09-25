@@ -147,6 +147,11 @@ const findWeekTodos = () => {
     return todos.filter((todo) => isThisWeek(todo.dueDate));
 };
 
+const findCompletedTodos = () => {
+    const todos = dao.getTodos();
+    return todos.filter((todo) => todo.isCompleted);
+}
+
 const findTodosByProjectId = (projectId) => {
     const todos = dao.getTodos();
 
