@@ -16,5 +16,4 @@ if (process.env.NODE_ENV === "development") {
   window.ProjectCategory = ProjectCategory;
 }
 
-displayController.populateProjectList();
 

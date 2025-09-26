@@ -9,6 +9,8 @@ const projectForm = document.querySelector('#projectForm');
 const addTodoModal = document.querySelector('#addTodoModal');
 const todoForm = document.querySelector('#todoForm');
 
+let refreshDisplay = () => {};
+
 // Todos
 const populateTodoDropdown = () => {
   const priorityDropdown = addTodoModal.querySelector('#priority');
@@ -117,9 +119,15 @@ const generateProjectListItem = (project) => {
   li.textContent = project.name;
 
   li.addEventListener('click', () => {
-    const todos = service.findTodosByProjectId(project.id);
-    contentHeader.textContent = project.name;
-    populateTodos(todos);
+    refreshDisplay = () => {
+      populateProjectList();
+
+      contentHeader.textContent = project.name;
+      const todos = service.findTodosByProjectId(project.id);
+      populateTodos(todos);
+    };
+
+    refreshDisplay();
   });
 
   return li;
@@ -137,9 +145,14 @@ const populateProjectList = () => {
 document.querySelectorAll('.tasks li').forEach((listItem) => listItem.addEventListener('click', (evt) => {
   const selectedItem = evt.target;
 
-  contentHeader.textContent = selectedItem.textContent;
-  populateProjectList();
-  populateTodos(service[selectedItem.id]());
+  refreshDisplay = () => {
+    populateProjectList();
+    contentHeader.textContent = selectedItem.textContent;
+    const todos = service[selectedItem.id]();
+    populateTodos(todos);
+  };
+
+  refreshDisplay();
 }));
 
 // Project modal
@@ -152,7 +165,7 @@ projectForm.addEventListener('submit', (evt) => {
   
   const data = new FormData(projectForm);
 
-  service.saveProject(data.get('id'), data.get('name'), data.get('project-description'));
+  service.saveProject(data.get('project-id'), data.get('name'), data.get('project-description'));
   addProjectModal.close();
   populateProjectList();
 });
@@ -181,8 +194,17 @@ todoForm.addEventListener('submit', (evt) => {
   populateProjectList();
   addTodoModal.close();
 
-  // TODO: Refresh 
+  refreshDisplay();
 });
+
+refreshDisplay = () => {
+  populateProjectList();
+  contentHeader.textContent = 'Home';
+  const todos = service.findAllTodos();
+  populateTodos(todos);
+}
+
+refreshDisplay();
 
 // Close modal
 document.querySelectorAll('.cancel').forEach((btn) => {
