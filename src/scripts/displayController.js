@@ -9,9 +9,55 @@ const projectForm = document.querySelector('#projectForm');
 const addTodoModal = document.querySelector('#addTodoModal');
 const todoForm = document.querySelector('#todoForm');
 
-const populateTodos = (todos) => {
-  const todoItems = todos.map((todo) => {
-    const todoDiv = document.createElement('div');
+// Todos
+const populateTodoDropdown = () => {
+  const priorityDropdown = addTodoModal.querySelector('#priority');
+  
+  for (const prop in Priority) {
+    const opt = document.createElement('option');
+    opt.textContent = Priority[prop];
+    opt.value = Priority[prop];
+    priorityDropdown.appendChild(opt);
+  }
+
+  const projectDropdown = addTodoModal.querySelector('#projectId');
+
+  service.findAllProjects().forEach((project) => {
+    const opt = document.createElement('option');
+    opt.textContent = project.name;
+    opt.value = project.id;
+    projectDropdown.appendChild(opt);
+  });
+};
+
+const openTodoDetail = (id) => {
+  const todo = service.findTodoById(id);
+
+  if (!todo) {
+    window.alert('Todo not found.');
+    return;
+  }
+
+  populateTodoDropdown();
+
+  const fieldMap = {
+    '#todo-id': 'id',
+    '#title': 'title',
+    '#dueDate': 'dueDate',
+    '#priority': 'priority',
+    '#projectId': 'projectId',
+    '#todo-description': 'description'
+  };
+
+  for (const [selector, key] of Object.entries(fieldMap)) {
+    document.querySelector(selector).value = todo[key];
+  }
+
+  addTodoModal.showModal();
+};
+
+const generateTodoListItem = (todo) => {
+  const todoDiv = document.createElement('div');
     todoDiv.classList.add('todo');
 
     const cb = document.createElement('input');
@@ -34,39 +80,60 @@ const populateTodos = (todos) => {
     const dueDatePara = document.createElement('p');
     dueDatePara.textContent = todo.dueDate;
 
-    todoDiv.appendChild(cb);
-    todoDiv.appendChild(titlePara);
-    todoDiv.appendChild(dueDatePara);
+    todoDiv.append(cb, titlePara, dueDatePara);
+
+    todoDiv.addEventListener('click', () => {
+      openTodoDetail(todo.id);
+    });
 
     return todoDiv;
-  });
+};
+
+const populateTodos = (todos) => {
+  const todoItems = todos.map(generateTodoListItem);
 
   todoContainer.replaceChildren(...todoItems);
 };
 
-const generateProjectListItems = (projects) => {
-  return projects.map((project) => {
-    const li = document.createElement('li');
-    li.textContent = project.name;
+// Projects
+const openProjectDetail = (id) => {
+  const project = service.findProjectById(id);
 
-    li.addEventListener('click', () => {
-      const todos = service.findTodosByProjectId(project.id);
-      contentHeader.textContent = project.name;
-      populateTodos(todos);
-    });
+  const fieldMap = {
+    '#name': 'name',
+    '#project-description': 'description',
+    '#project-id': 'id',
+  }
 
-    return li;
+  for (const [selector, key] of Object.entries(fieldMap)) {
+    addProjectModal.querySelector(selector).value = project[key];
+  }
+
+  addProjectModal.showModal();
+};
+
+const generateProjectListItem = (project) => {
+  const li = document.createElement('li');
+  li.textContent = project.name;
+
+  li.addEventListener('click', () => {
+    const todos = service.findTodosByProjectId(project.id);
+    contentHeader.textContent = project.name;
+    populateTodos(todos);
   });
+
+  return li;
 };
 
 const populateProjectList = () => {
   const projects = service.findAllProjects();
 
-  const projectListItems = generateProjectListItems(projects);
+  const projectListItems = projects.map(generateProjectListItem);
 
   projectList.replaceChildren(...projectListItems);
 };
 
+// Events
 document.querySelectorAll('.tasks li').forEach((listItem) => listItem.addEventListener('click', (evt) => {
   const selectedItem = evt.target;
 
@@ -92,23 +159,7 @@ projectForm.addEventListener('submit', (evt) => {
 
 // Todo modal
 document.querySelector('#addTask').addEventListener('click', () => {
-  const priorityDropdown = addTodoModal.querySelector('#priority');
-  
-  for (const prop in Priority) {
-    const opt = document.createElement('option');
-    opt.textContent = Priority[prop];
-    opt.value = Priority[prop];
-    priorityDropdown.appendChild(opt);
-  }
-
-  const projectDropdown = addTodoModal.querySelector('#projectId');
-
-  service.findAllProjects().forEach((project) => {
-    const opt = document.createElement('option');
-    opt.textContent = project.name;
-    opt.value = project.id;
-    projectDropdown.appendChild(opt);
-  });
+  populateTodoDropdown();
 
   addTodoModal.showModal();
 });
@@ -119,7 +170,7 @@ todoForm.addEventListener('submit', (evt) => {
   const data = new FormData(todoForm);
 
   service.saveTodo(
-    data.get('id'),
+    data.get('todo-id'),
     data.get('title'),
     data.get('dueDate'),
     data.get('priority'),
@@ -130,7 +181,7 @@ todoForm.addEventListener('submit', (evt) => {
   populateProjectList();
   addTodoModal.close();
 
-  // TODO: Refresh todos
+  // TODO: Refresh 
 });
 
 // Close modal
