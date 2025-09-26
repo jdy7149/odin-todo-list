@@ -1,3 +1,6 @@
+import editIcon from '../icons/square-edit-outline.svg';
+import deleteIcon from '../icons/delete.svg';
+
 import service from "./service";
 import Priority from "./Priority";
 
@@ -78,15 +81,26 @@ const generateTodoListItem = (todo) => {
 
     const titlePara = document.createElement('p');
     titlePara.textContent = todo.title;
+    titlePara.addEventListener('click', () => {
+      openTodoDetail(todo.id);
+    });
 
     const dueDatePara = document.createElement('p');
     dueDatePara.textContent = todo.dueDate;
 
-    todoDiv.append(cb, titlePara, dueDatePara);
+    const deleteImg = document.createElement('img');
+    deleteImg.src = deleteIcon;
+    deleteImg.alt = 'Delete';
+    deleteImg.width = 25;
+    deleteImg.height = 25;
 
-    todoDiv.addEventListener('click', () => {
-      openTodoDetail(todo.id);
-    });
+    deleteImg.addEventListener('click', (evt) => {
+      evt.stopPropagation();
+      service.deleteTodoById(todo.id);
+      refreshDisplay();
+    })
+
+    todoDiv.append(cb, titlePara, dueDatePara, deleteImg);
 
     return todoDiv;
 };
@@ -116,9 +130,61 @@ const openProjectDetail = (id) => {
 
 const generateProjectListItem = (project) => {
   const li = document.createElement('li');
-  li.textContent = project.name;
 
-  li.addEventListener('click', () => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = project.name;
+
+  const editBtn = document.createElement('button');
+  editBtn.type = 'button';
+
+  const editImg = document.createElement('img');
+  editImg.src = editIcon;
+  editImg.alt = 'Edit';
+  editImg.width = 25;
+  editImg.height = 25;
+
+  editImg.addEventListener('click', (evt) => {
+    evt.stopPropagation();
+    openProjectDetail(project.id);
+    refreshDisplay();
+  });
+
+  editBtn.appendChild(editImg);
+
+  btn.appendChild(editBtn);
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.type = 'button';
+
+  const deleteImg = document.createElement('img');
+  deleteImg.src = deleteIcon;
+  deleteImg.alt = 'Delete';
+  deleteImg.width = 25;
+  deleteImg.height = 25;
+
+  deleteImg.addEventListener('click', (evt) => {
+    evt.stopPropagation();
+    service.deleteProjectById(project.id);
+
+    if (contentHeader.textContent === project.name) {
+      refreshDisplay = () => {
+        populateProjectList();
+
+        contentHeader.textContent = 'Home';
+        const todos = service.findAllTodos();
+        populateTodos(todos);
+      }
+    }
+
+    refreshDisplay();
+  });
+
+  deleteBtn.appendChild(deleteImg);
+
+  btn.appendChild(deleteBtn);
+
+  btn.addEventListener('click', () => {
     refreshDisplay = () => {
       populateProjectList();
 
@@ -129,6 +195,8 @@ const generateProjectListItem = (project) => {
 
     refreshDisplay();
   });
+
+  li.appendChild(btn);
 
   return li;
 };
@@ -142,13 +210,11 @@ const populateProjectList = () => {
 };
 
 // Events
-document.querySelectorAll('.tasks li').forEach((listItem) => listItem.addEventListener('click', (evt) => {
-  const selectedItem = evt.target;
-
+document.querySelectorAll('.tasks ul button').forEach((btn) => btn.addEventListener('click', () => {
   refreshDisplay = () => {
     populateProjectList();
-    contentHeader.textContent = selectedItem.textContent;
-    const todos = service[selectedItem.id]();
+    contentHeader.textContent = btn.textContent;
+    const todos = service[btn.id]();
     populateTodos(todos);
   };
 
@@ -167,6 +233,7 @@ projectForm.addEventListener('submit', (evt) => {
 
   service.saveProject(data.get('project-id'), data.get('name'), data.get('project-description'));
   addProjectModal.close();
+  contentHeader.textContent = data.get('name');
   populateProjectList();
 });
 
@@ -197,15 +264,6 @@ todoForm.addEventListener('submit', (evt) => {
   refreshDisplay();
 });
 
-refreshDisplay = () => {
-  populateProjectList();
-  contentHeader.textContent = 'Home';
-  const todos = service.findAllTodos();
-  populateTodos(todos);
-}
-
-refreshDisplay();
-
 // Close modal
 document.querySelectorAll('.cancel').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -218,6 +276,9 @@ document.querySelectorAll('.cancel').forEach((btn) => {
 document.querySelectorAll('dialog').forEach((modal) => {
   modal.addEventListener('close', (evt) => {
     modal.querySelector('form')?.reset();
+    modal.querySelectorAll('input[type="hidden"]').forEach((hiddenInput) => {
+      hiddenInput.value = '';
+    });
     
     if (evt.target.id === 'addTodoModal') {
       addTodoModal.querySelector('#priority').replaceChildren();
@@ -225,6 +286,15 @@ document.querySelectorAll('dialog').forEach((modal) => {
     }
   });
 });
+
+refreshDisplay = () => {
+  populateProjectList();
+  contentHeader.textContent = 'Home';
+  const todos = service.findAllTodos();
+  populateTodos(todos);
+}
+
+refreshDisplay();
 
 export default Object.freeze({
   populateProjectList,

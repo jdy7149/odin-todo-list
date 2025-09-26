@@ -12,10 +12,10 @@
             <div class="tasks">
                 <p>Tasks</p>
                 <ul>
-                    <li id="findAllTodos">All Tasks</li>
-                    <li id="findTodayTodos">Today</li>
-                    <li id="findWeekTodos">This Week</li>
-                    <li id="findCompletedTodos">Completed</li>
+                    <li><button id="findAllTodos" type="button"><img src="./icons/home.svg" alt="Home">Home</button></li>
+                    <li><button id="findTodayTodos" type="button"><img src="./icons/calendar-today.svg" alt="">Today</button></li>
+                    <li><button id="findWeekTodos" type="button"><img src="./icons/calendar-week.svg" alt="">This Week</button></li>
+                    <li><button id="findCompletedTodos" type="button"><img src="./icons/checkbox-marked-circle.svg" alt="">Completed</button></li>
                 </ul>
                 <button type="button" id="addTask">+ Add Task</button>
             </div>
@@ -36,7 +36,7 @@
             <label for="name">Name</label><input type="text" name="name" id="name" required>
 
             <label for="project-description">Description</label><input type="text" name="project-description" id="project-description">
-            <input type="hidden" name="project-id" id="project-id">
+            <input type="hidden" name="project-id" id="project-id" value="">
             <div>
                 <button>Create</button>
                 <button class="cancel" type="button">Cancel</button>
@@ -57,7 +57,7 @@
             <select name="projectId" id="projectId"></select>
             
             <label for="todo-description">Description</label><input type="text" name="todo-description" id="todo-description">
-            <input type="hidden" name="todo-id" id="todo-id">
+            <input type="hidden" name="todo-id" id="todo-id" value="">
             <div>
                 <button>Add</button>
                 <button class="cancel" type="button">Cancel</button>

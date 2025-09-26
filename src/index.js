@@ -7,6 +7,7 @@ import Project from "./scripts/Project";
 import Todo from "./scripts/Todo";
 import Priority from "./scripts/Priority";
 import ProjectCategory from "./scripts/ProjectCategory";
+import home from './icons/home.svg';
 
 if (process.env.NODE_ENV === "development") {
   window.service = service; 
