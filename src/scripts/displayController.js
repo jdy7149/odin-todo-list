@@ -84,59 +84,59 @@ const generateTodoListItem = (todo) => {
   if (todo.isCompleted) {
       cb.checked = true;
       todoDiv.classList.add('completed');
+  }
+
+  cb.addEventListener('click', (evt) => {
+    evt.stopPropagation();
+    service.toggleCompleteById(todo.id);
+
+    refreshDisplay();
+  });
+
+  const detailDiv = document.createElement('div');
+  detailDiv.classList.add('todo-detail');
+
+  const titlePara = document.createElement('p');
+  titlePara.classList.add('title');
+  titlePara.textContent = todo.title;
+  titlePara.addEventListener('click', () => {
+    openTodoDetail(todo.id);
+  });
+
+  const dueDatePara = document.createElement('p');
+  dueDatePara.classList.add('duedate');
+  dueDatePara.textContent = format(todo.dueDate, 'MMM dd, yyyy');
+
+  const descriptionPara = document.createElement('p');
+  descriptionPara.classList.add('description');
+  descriptionPara.textContent = todo.description;
+
+  const actions = document.createElement('div');
+  actions.classList.add('actions');
+
+  const deleteBtn = document.createElement('button');
+
+  const deleteImg = document.createElement('img');
+  deleteImg.src = deleteIcon;
+  deleteImg.alt = 'Delete';
+  deleteImg.width = 25;
+  deleteImg.height = 25;
+
+  deleteBtn.addEventListener('click', (evt) => {
+    evt.stopPropagation();
+
+    if (window.confirm('Are you sure to delete this task?')) {
+      service.deleteTodoById(todo.id);
+      refreshDisplay();
     }
+  });
 
-    cb.addEventListener('click', (evt) => {
-      evt.stopPropagation();
-      service.toggleCompleteById(todo.id);
+  deleteBtn.appendChild(deleteImg);
+  actions.append(deleteBtn);
+  detailDiv.append(titlePara, dueDatePara, descriptionPara);
+  todoDiv.append(cb, detailDiv, actions);
 
-      populateTodos(service.findTodosByProjectId(todo.projectId));
-    });
-
-    const detailDiv = document.createElement('div');
-    detailDiv.classList.add('todo-detail');
-
-    const titlePara = document.createElement('p');
-    titlePara.classList.add('title');
-    titlePara.textContent = todo.title;
-    titlePara.addEventListener('click', () => {
-      openTodoDetail(todo.id);
-    });
-
-    const dueDatePara = document.createElement('p');
-    dueDatePara.classList.add('duedate');
-    dueDatePara.textContent = format(todo.dueDate, 'MMM dd, yyyy');
-
-    const descriptionPara = document.createElement('p');
-    descriptionPara.classList.add('description');
-    descriptionPara.textContent = todo.description;
-
-    const actions = document.createElement('div');
-    actions.classList.add('actions');
-
-    const deleteBtn = document.createElement('button');
-
-    const deleteImg = document.createElement('img');
-    deleteImg.src = deleteIcon;
-    deleteImg.alt = 'Delete';
-    deleteImg.width = 25;
-    deleteImg.height = 25;
-
-    deleteBtn.addEventListener('click', (evt) => {
-      evt.stopPropagation();
-
-      if (window.confirm('Are you sure to delete this task?')) {
-        service.deleteTodoById(todo.id);
-        refreshDisplay();
-      }
-    });
-
-    deleteBtn.appendChild(deleteImg);
-    actions.append(deleteBtn);
-    detailDiv.append(titlePara, dueDatePara, descriptionPara);
-    todoDiv.append(cb, detailDiv, actions);
-
-    return todoDiv;
+  return todoDiv;
 };
 
 const populateTodos = (todos) => {
