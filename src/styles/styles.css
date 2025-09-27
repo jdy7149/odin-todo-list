@@ -9,7 +9,8 @@
 
   --color-border: #e5e7eb;
 
-  --color-primary: #2563eb;         /* blue-600 */
+  --color-primary: #3b8ef6;
+  --color-primary-dark: #2563eb;          /* blue-600 */
   --color-danger: #dc2626;          /* red-600 */
 
   --color-card-bg: #ffffff;
@@ -23,6 +24,11 @@
   --priority-high: #ef4444;    /* red-500 */
   --priority-medium: #f59e0b;  /* amber-500 */
   --priority-low: #10b981;     /* green-500 */
+
+  --color-modal-backdrop: rgba(0, 0, 0, 0.4);
+  --color-modal-shadow: rgba(0, 0, 0, 0.2);
+  --color-modal-cancel: #e5e7eb;
+  --color-modal-cancel-hover: #d1d5db;
 }
 
 .container {
@@ -254,3 +260,165 @@
 .todo.priority-low::before {
   background-color: var(--priority-low);
 }
+
+/* Project modal */
+dialog#addProjectModal {
+  border: none;
+  border-radius: 12px;
+  padding: 24px 32px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 8px 24px var(--color-modal-shadow);
+  background: #ffffff;
+  font-family: system-ui, sans-serif;
+}
+
+dialog::backdrop {
+  background-color: var(--color-modal-backdrop);
+}
+
+#projectForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#projectForm label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--color-text, #111827);
+}
+
+#projectForm input[type="text"] {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#projectForm input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-primary, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+#projectForm div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+#projectForm button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#projectForm button[type="submit"],
+#projectForm button:not(.cancel) {
+  background-color: var(--color-primary, #3b82f6);
+  color: #ffffff;
+}
+
+#projectForm button[type="submit"]:hover,
+#projectForm button:not(.cancel):hover {
+  background-color: var(--color-primary-dark, #2563eb);
+}
+
+#projectForm button.cancel {
+  background-color: var(--color-modal-cancel);
+  color: #374151;
+}
+
+#projectForm button.cancel:hover {
+  background-color: var(--color-modal-cancel-hover);
+}
+
+/* Todo modal */
+dialog#addTodoModal::backdrop {
+    background: var(--color-modal-backdrop);
+}
+
+/* Dialog box */
+#addTodoModal {
+    border: none;
+    border-radius: 12px;
+    padding: 20px 25px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 8px 25px var(--color-modal-shadow);
+    font-family: system-ui, sans-serif;
+    background-color: var(--color-bg);
+}
+
+/* Form labels and inputs */
+#addTodoModal label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+#addTodoModal input[type="text"],
+#addTodoModal input[type="date"],
+#addTodoModal select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+#addTodoModal input[type="text"]:focus,
+#addTodoModal input[type="date"]:focus,
+#addTodoModal select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 3px rgba(74, 144, 226, 0.5);
+}
+
+/* Buttons */
+#addTodoModal button {
+    padding: 8px 16px;
+    margin-top: 20px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+#addTodoModal button:hover {
+    opacity: 0.9;
+}
+
+#addTodoModal button.cancel {
+    background-color: var(--color-modal-cancel);
+    color: #333;
+}
+
+#addTodoModal button.cancel:hover {
+    background-color: var(--color-modal-cancel-hover);
+    color: #333;
+}
+
+#addTodoModal button:not(.cancel) {
+    background-color: #4a90e2;
+    color: white;
+}
+
+/* Description input slightly larger */
+#addTodoModal #todo-description {
+    padding: 10px;
+}
+
