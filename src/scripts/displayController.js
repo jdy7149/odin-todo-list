@@ -65,13 +65,23 @@ const openTodoDetail = (id) => {
 
 const generateTodoListItem = (todo) => {
   const todoDiv = document.createElement('div');
-    todoDiv.classList.add('todo');
+  todoDiv.classList.add('todo');
 
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.name = 'isCompleted';
+  if (todo.priority === Priority.HIGH) {
+    todoDiv.classList.add('priority-high');
+  } else if (todo.priority === Priority.MEDIUM) {
+    todoDiv.classList.add('priority-medium');
+  } else {
+    todoDiv.classList.add('priority-low');
+  }
+  
+  todoDiv.addEventListener('click', () => openTodoDetail(todo.id));
 
-    if (todo.isCompleted) {
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.name = 'isCompleted';
+  
+  if (todo.isCompleted) {
       cb.checked = true;
       todoDiv.classList.add('completed');
     }
@@ -103,19 +113,6 @@ const generateTodoListItem = (todo) => {
     const actions = document.createElement('div');
     actions.classList.add('actions');
 
-    const editBtn = document.createElement('button');
-
-    const editImg = document.createElement('img');
-    editImg.src = editIcon;
-    editImg.alt = 'Edit';
-    editImg.width = 25;
-    editImg.height = 25;
-
-    editBtn.addEventListener('click', (evt) => {
-      evt.stopPropagation();
-      openTodoDetail(todo.id);
-    });
-
     const deleteBtn = document.createElement('button');
 
     const deleteImg = document.createElement('img');
@@ -134,8 +131,7 @@ const generateTodoListItem = (todo) => {
     });
 
     deleteBtn.appendChild(deleteImg);
-    editBtn.appendChild(editImg);
-    actions.append(editBtn, deleteBtn);
+    actions.append(deleteBtn);
     detailDiv.append(titlePara, dueDatePara, descriptionPara);
     todoDiv.append(cb, detailDiv, actions);
 
