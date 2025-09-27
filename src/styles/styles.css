@@ -232,3 +232,25 @@
 .todo .actions button:hover {
   background-color: var(--color-danger);
 }
+
+.todo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  border-radius: 8px 0 0 8px;
+}
+
+.todo.priority-high::before {
+  background-color: var(--priority-high);
+}
+
+.todo.priority-medium::before {
+  background-color: var(--priority-medium);
+}
+
+.todo.priority-low::before {
+  background-color: var(--priority-low);
+}

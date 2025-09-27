@@ -201,8 +201,13 @@ const generateProjectListItem = (project) => {
 
   deleteBtn.addEventListener('click', (evt) => {
     evt.stopPropagation();
+    
+    if (!window.confirm('Are you sure to delete this project? All tasks in it would also be deleted.')) {
+      return;
+    }
+    
     service.deleteProjectById(project.id);
-
+    
     if (contentHeader.textContent === project.name) {
       refreshDisplay = () => {
         populateProjectList();
