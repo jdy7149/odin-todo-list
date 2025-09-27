@@ -135,8 +135,12 @@ const generateProjectListItem = (project) => {
   btn.type = 'button';
   btn.textContent = project.name;
 
+  const actions = document.createElement('div');
+  actions.classList.add('actions');
+
   const editBtn = document.createElement('button');
   editBtn.type = 'button';
+  editBtn.classList.add('edit');
 
   const editImg = document.createElement('img');
   editImg.src = editIcon;
@@ -144,7 +148,7 @@ const generateProjectListItem = (project) => {
   editImg.width = 25;
   editImg.height = 25;
 
-  editImg.addEventListener('click', (evt) => {
+  editBtn.addEventListener('click', (evt) => {
     evt.stopPropagation();
     openProjectDetail(project.id);
     refreshDisplay();
@@ -152,10 +156,9 @@ const generateProjectListItem = (project) => {
 
   editBtn.appendChild(editImg);
 
-  btn.appendChild(editBtn);
-
   const deleteBtn = document.createElement('button');
   deleteBtn.type = 'button';
+  deleteBtn.classList.add('delete');
 
   const deleteImg = document.createElement('img');
   deleteImg.src = deleteIcon;
@@ -163,7 +166,7 @@ const generateProjectListItem = (project) => {
   deleteImg.width = 25;
   deleteImg.height = 25;
 
-  deleteImg.addEventListener('click', (evt) => {
+  deleteBtn.addEventListener('click', (evt) => {
     evt.stopPropagation();
     service.deleteProjectById(project.id);
 
@@ -182,8 +185,6 @@ const generateProjectListItem = (project) => {
 
   deleteBtn.appendChild(deleteImg);
 
-  btn.appendChild(deleteBtn);
-
   btn.addEventListener('click', () => {
     refreshDisplay = () => {
       populateProjectList();
@@ -196,7 +197,8 @@ const generateProjectListItem = (project) => {
     refreshDisplay();
   });
 
-  li.appendChild(btn);
+  actions.append(editBtn, deleteBtn);
+  li.append(btn, actions);
 
   return li;
 };
