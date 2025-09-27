@@ -86,7 +86,8 @@ const generateTodoListItem = (todo) => {
       todoDiv.classList.add('completed');
     }
 
-    cb.addEventListener('change', () => {
+    cb.addEventListener('click', (evt) => {
+      evt.stopPropagation();
       service.toggleCompleteById(todo.id);
 
       populateTodos(service.findTodosByProjectId(todo.projectId));
@@ -207,7 +208,7 @@ const generateProjectListItem = (project) => {
     }
     
     service.deleteProjectById(project.id);
-    
+
     if (contentHeader.textContent === project.name) {
       refreshDisplay = () => {
         populateProjectList();
