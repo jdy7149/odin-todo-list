@@ -83,6 +83,7 @@ const generateTodoListItem = (todo) => {
     });
 
     const detailDiv = document.createElement('div');
+    detailDiv.classList.add('todo-detail');
 
     const titlePara = document.createElement('p');
     titlePara.classList.add('title');
@@ -99,8 +100,23 @@ const generateTodoListItem = (todo) => {
     descriptionPara.classList.add('description');
     descriptionPara.textContent = todo.description;
 
+    const actions = document.createElement('div');
+    actions.classList.add('actions');
+
+    const editBtn = document.createElement('button');
+
+    const editImg = document.createElement('img');
+    editImg.src = editIcon;
+    editImg.alt = 'Edit';
+    editImg.width = 25;
+    editImg.height = 25;
+
+    editBtn.addEventListener('click', (evt) => {
+      evt.stopPropagation();
+      openTodoDetail(todo.id);
+    });
+
     const deleteBtn = document.createElement('button');
-    deleteBtn.classList.add('delete');
 
     const deleteImg = document.createElement('img');
     deleteImg.src = deleteIcon;
@@ -108,15 +124,20 @@ const generateTodoListItem = (todo) => {
     deleteImg.width = 25;
     deleteImg.height = 25;
 
-    deleteImg.addEventListener('click', (evt) => {
+    deleteBtn.addEventListener('click', (evt) => {
       evt.stopPropagation();
-      service.deleteTodoById(todo.id);
-      refreshDisplay();
+
+      if (window.confirm('Are you sure to delete this task?')) {
+        service.deleteTodoById(todo.id);
+        refreshDisplay();
+      }
     });
 
     deleteBtn.appendChild(deleteImg);
+    editBtn.appendChild(editImg);
+    actions.append(editBtn, deleteBtn);
     detailDiv.append(titlePara, dueDatePara, descriptionPara);
-    todoDiv.append(cb, detailDiv, deleteBtn);
+    todoDiv.append(cb, detailDiv, actions);
 
     return todoDiv;
 };
