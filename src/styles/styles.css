@@ -151,8 +151,13 @@
 
 .todo {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   border: 1px solid red;
   border-radius: 8px;
   padding: 8px;
+}
+
+.todo > input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
 }

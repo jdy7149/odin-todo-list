@@ -85,18 +85,22 @@ const generateTodoListItem = (todo) => {
     const detailDiv = document.createElement('div');
 
     const titlePara = document.createElement('p');
+    titlePara.classList.add('title');
     titlePara.textContent = todo.title;
     titlePara.addEventListener('click', () => {
       openTodoDetail(todo.id);
     });
 
     const dueDatePara = document.createElement('p');
+    dueDatePara.classList.add('duedate');
     dueDatePara.textContent = format(todo.dueDate, 'MMM dd, yyyy');
 
     const descriptionPara = document.createElement('p');
+    descriptionPara.classList.add('description');
     descriptionPara.textContent = todo.description;
 
     const deleteBtn = document.createElement('button');
+    deleteBtn.classList.add('delete');
 
     const deleteImg = document.createElement('img');
     deleteImg.src = deleteIcon;
