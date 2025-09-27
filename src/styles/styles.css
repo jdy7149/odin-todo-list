@@ -146,4 +146,13 @@
 .todo-container {
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+.todo {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid red;
+  border-radius: 8px;
+  padding: 8px;
 }

@@ -4,6 +4,8 @@ import deleteIcon from '../icons/delete.svg';
 import service from "./service";
 import Priority from "./Priority";
 
+import { format } from 'date-fns';
+
 const projectList = document.querySelector('.projects-list');
 const todoContainer = document.querySelector('.todo-container');
 const contentHeader = document.querySelector('.content-header');
@@ -80,6 +82,8 @@ const generateTodoListItem = (todo) => {
       populateTodos(service.findTodosByProjectId(todo.projectId));
     });
 
+    const detailDiv = document.createElement('div');
+
     const titlePara = document.createElement('p');
     titlePara.textContent = todo.title;
     titlePara.addEventListener('click', () => {
@@ -87,7 +91,7 @@ const generateTodoListItem = (todo) => {
     });
 
     const dueDatePara = document.createElement('p');
-    dueDatePara.textContent = todo.dueDate;
+    dueDatePara.textContent = format(todo.dueDate, 'MMM dd, yyyy');
 
     const deleteImg = document.createElement('img');
     deleteImg.src = deleteIcon;
