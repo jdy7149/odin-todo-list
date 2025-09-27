@@ -67,6 +67,7 @@ const generateTodoListItem = (todo) => {
 
     const cb = document.createElement('input');
     cb.type = 'checkbox';
+    cb.name = 'isCompleted';
 
     if (todo.isCompleted) {
       cb.checked = true;
