@@ -93,6 +93,11 @@ const generateTodoListItem = (todo) => {
     const dueDatePara = document.createElement('p');
     dueDatePara.textContent = format(todo.dueDate, 'MMM dd, yyyy');
 
+    const descriptionPara = document.createElement('p');
+    descriptionPara.textContent = todo.description;
+
+    const deleteBtn = document.createElement('button');
+
     const deleteImg = document.createElement('img');
     deleteImg.src = deleteIcon;
     deleteImg.alt = 'Delete';
@@ -103,9 +108,11 @@ const generateTodoListItem = (todo) => {
       evt.stopPropagation();
       service.deleteTodoById(todo.id);
       refreshDisplay();
-    })
+    });
 
-    todoDiv.append(cb, titlePara, dueDatePara, deleteImg);
+    deleteBtn.appendChild(deleteImg);
+    detailDiv.append(titlePara, dueDatePara, descriptionPara);
+    todoDiv.append(cb, detailDiv, deleteBtn);
 
     return todoDiv;
 };
