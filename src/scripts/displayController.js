@@ -5,6 +5,7 @@ import service from "./service";
 import Priority from "./Priority";
 
 import { format } from 'date-fns';
+import ProjectCategory from './ProjectCategory';
 
 const projectList = document.querySelector('.projects-list');
 const todoContainer = document.querySelector('.todo-container');
@@ -169,61 +170,6 @@ const generateProjectListItem = (project) => {
   btn.type = 'button';
   btn.textContent = project.name;
 
-  const actions = document.createElement('div');
-  actions.classList.add('actions');
-
-  const editBtn = document.createElement('button');
-  editBtn.type = 'button';
-  editBtn.classList.add('edit');
-
-  const editImg = document.createElement('img');
-  editImg.src = editIcon;
-  editImg.alt = 'Edit';
-  editImg.width = 25;
-  editImg.height = 25;
-
-  editBtn.addEventListener('click', (evt) => {
-    evt.stopPropagation();
-    openProjectDetail(project.id);
-    refreshDisplay();
-  });
-
-  editBtn.appendChild(editImg);
-
-  const deleteBtn = document.createElement('button');
-  deleteBtn.type = 'button';
-  deleteBtn.classList.add('delete');
-
-  const deleteImg = document.createElement('img');
-  deleteImg.src = deleteIcon;
-  deleteImg.alt = 'Delete';
-  deleteImg.width = 25;
-  deleteImg.height = 25;
-
-  deleteBtn.addEventListener('click', (evt) => {
-    evt.stopPropagation();
-    
-    if (!window.confirm('Are you sure to delete this project? All tasks in it would also be deleted.')) {
-      return;
-    }
-    
-    service.deleteProjectById(project.id);
-
-    if (contentHeader.textContent === project.name) {
-      refreshDisplay = () => {
-        populateProjectList();
-
-        contentHeader.textContent = 'Home';
-        const todos = service.findAllTodos();
-        populateTodos(todos);
-      }
-    }
-
-    refreshDisplay();
-  });
-
-  deleteBtn.appendChild(deleteImg);
-
   btn.addEventListener('click', () => {
     refreshDisplay = () => {
       populateProjectList();
@@ -236,8 +182,69 @@ const generateProjectListItem = (project) => {
     refreshDisplay();
   });
 
-  actions.append(editBtn, deleteBtn);
-  li.append(btn, actions);
+  li.appendChild(btn);
+
+  if (project.id !== ProjectCategory.DEFAULT) {
+    const actions = document.createElement('div');
+    actions.classList.add('actions');
+  
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.classList.add('edit');
+  
+    const editImg = document.createElement('img');
+    editImg.src = editIcon;
+    editImg.alt = 'Edit';
+    editImg.width = 25;
+    editImg.height = 25;
+  
+    editBtn.addEventListener('click', (evt) => {
+      evt.stopPropagation();
+      openProjectDetail(project.id);
+      refreshDisplay();
+    });
+  
+    editBtn.appendChild(editImg);
+  
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.classList.add('delete');
+  
+    const deleteImg = document.createElement('img');
+    deleteImg.src = deleteIcon;
+    deleteImg.alt = 'Delete';
+    deleteImg.width = 25;
+    deleteImg.height = 25;
+  
+    deleteBtn.addEventListener('click', (evt) => {
+      evt.stopPropagation();
+      
+      if (!window.confirm('Are you sure to delete this project? All tasks in it would also be deleted.')) {
+        return;
+      }
+      
+      service.deleteProjectById(project.id);
+  
+      if (contentHeader.textContent === project.name) {
+        refreshDisplay = () => {
+          populateProjectList();
+  
+          contentHeader.textContent = 'Home';
+          const todos = service.findAllTodos();
+          populateTodos(todos);
+        }
+      }
+  
+      refreshDisplay();
+    });
+  
+    deleteBtn.appendChild(deleteImg);
+  
+
+  
+    actions.append(editBtn, deleteBtn);
+    li.appendChild(actions);
+  }
 
   return li;
 };
@@ -281,7 +288,7 @@ projectForm.addEventListener('submit', (evt) => {
 // Todo modal
 document.querySelector('#addTask').addEventListener('click', () => {
   populateTodoDropdown();
-
+  addTodoModal.querySelector('#dueDate').value = format(new Date(), 'yyyy-MM-dd');
   addTodoModal.showModal();
 });
 
@@ -328,17 +335,19 @@ document.querySelectorAll('dialog').forEach((modal) => {
   });
 });
 
-refreshDisplay = () => {
-  populateProjectList();
-  contentHeader.textContent = 'Home';
-  const todos = service.findAllTodos();
-  populateTodos(todos);
-}
 
-refreshDisplay();
+const init = () => {
+  refreshDisplay = () => {
+    populateProjectList();
+    contentHeader.textContent = 'Home';
+    const todos = service.findAllTodos();
+    populateTodos(todos);
+  }
+  
+  refreshDisplay();
+};
 
 export default Object.freeze({
-  populateProjectList,
-  populateTodos,
+  init,
 });
 
